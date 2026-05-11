@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Horse-Recognition Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <p class="kicker">Legacy Repo Rebuilder</p>
+      <h1>Horse-Recognition Studio</h1>
+      <p class="subtle">Deterministic image-url classifier replaying the original toy workflow with a modern, review-friendly surface.</p>
+    </header>
+
+    <section class="panel-grid">
+      <section class="panel">
+        <h2>Run set</h2>
+        <p>Paste image URLs or use deterministic sample URLs when the local notebooks are unavailable.</p>
+
+        <label for="mode">Primary source</label>
+        <select id="mode">
+          <option value="samples">Sample dataset + custom URLs</option>
+          <option value="customOnly">Custom URLs only</option>
+        </select>
+
+        <label for="inputUrls">Custom URLs (one per line)</label>
+        <textarea id="inputUrls" placeholder="https://example.com/image1.jpg\nhttps://cdn.example.org/horses/mustang_01.png"></textarea>
+
+        <div class="toolbar">
+          <button id="classifyBtn">Run classification</button>
+          <button id="resetBtn" class="ghost">Clear</button>
+          <button id="sampleBtn" class="ghost">Load sample batch</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Reference buckets (legacy-compatible)</h2>
+        <p>Upload the same class text files the original Colab workflow used.</p>
+        <div class="bucket-grid">
+          <label>Arabians
+            <input type="file" id="arabianFile" accept=".txt" />
+          </label>
+          <label>Mustangs
+            <input type="file" id="mustangFile" accept=".txt" />
+          </label>
+          <label>Unicorns
+            <input type="file" id="unicornFile" accept=".txt" />
+          </label>
+        </div>
+        <p id="bucketSummary" class="status"></p>
+        <div class="metric-row">
+          <div>Dataset source</div>
+          <div id="datasetModeLabel">Samples + custom overlay</div>
+        </div>
+        <div class="metric-row">
+          <div>Total reference URLs</div>
+          <div id="datasetTotal">0</div>
+        </div>
+      </section>
+
+      <section class="panel span-2">
+        <h2>Inference summary</h2>
+        <div class="summary-grid">
+          <div class="summary-card">
+            <h3>Top class</h3>
+            <p id="topClass">-</p>
+          </div>
+          <div class="summary-card">
+            <h3>Avg confidence</h3>
+            <p id="avgConfidence">-</p>
+          </div>
+          <div class="summary-card">
+            <h3>Processed</h3>
+            <p id="itemCount">0</p>
+          </div>
+          <div class="summary-card">
+            <h3>Conflict decisions</h3>
+            <p id="conflicts">0</p>
+          </div>
+        </div>
+
+        <div class="chart" aria-label="Confusion summary" role="img">
+          <h3>Class frequency</h3>
+          <div id="confusionBars" class="bars"></div>
+        </div>
+      </section>
+
+      <section class="panel span-2">
+        <h2>Recent runs</h2>
+        <div id="runPanel" class="log"></div>
+      </section>
+
+      <section class="panel span-2">
+        <h2>Predictions</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Input</th>
+                <th>Prediction</th>
+                <th>Confidence</th>
+                <th>Top alternatives</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel action-strip">
+      <button id="exportBtn">Export last run JSON</button>
+      <button id="restoreBtn" class="ghost">Restore last session</button>
+      <span id="status" class="status">Ready</span>
+    </section>
+
+    <footer class="footer">
+      <p>Modern surface keeps the legacy repo behavior intentionally intact (URL-based image class buckets) while adding richer UX for reproducibility and review.</p>
+      <p>No external calls or credentials are used in this static rebuild.</p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
